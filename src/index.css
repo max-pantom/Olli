@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-olli-body: #7c9cff;
+  --color-olli-glow: #b8a0ff;
+  --color-olli-core: #4d6fff;
+  --color-olli-surface: rgba(22, 24, 38, 0.82);
+  --color-olli-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Default = Midnight */
+html {
+  --terminal-fg: rgba(236, 242, 255, 0.95);
+  --terminal-muted: rgba(180, 190, 215, 0.55);
+  --terminal-accent: #7cf5c6;
+  --terminal-surface: rgba(10, 12, 22, 0.94);
+  --terminal-border: rgba(255, 255, 255, 0.11);
+  --terminal-user-bg: rgba(255, 255, 255, 0.05);
+  --terminal-assistant-bg: rgba(124, 245, 198, 0.07);
+  --thinking-bubble-bg: rgba(24, 28, 44, 0.92);
+  --thinking-bubble-fg: rgba(230, 235, 255, 0.93);
+}
+
+html[data-olli-theme="midnight"] {
+  --color-olli-body: #7c9cff;
+  --color-olli-glow: #b8a0ff;
+  --color-olli-core: #4d6fff;
+  --color-olli-surface: rgba(14, 16, 28, 0.9);
+  --color-olli-border: rgba(255, 255, 255, 0.12);
+  --terminal-fg: rgba(236, 242, 255, 0.95);
+  --terminal-muted: rgba(160, 175, 205, 0.55);
+  --terminal-accent: #7cf5c6;
+  --terminal-surface: rgba(10, 12, 22, 0.94);
+  --terminal-border: rgba(255, 255, 255, 0.11);
+  --terminal-user-bg: rgba(255, 255, 255, 0.05);
+  --terminal-assistant-bg: rgba(124, 245, 198, 0.08);
+  --thinking-bubble-bg: rgba(24, 28, 44, 0.92);
+  --thinking-bubble-fg: rgba(230, 235, 255, 0.93);
+}
+
+html[data-olli-theme="peach"] {
+  --color-olli-body: #ff8a7a;
+  --color-olli-glow: #ffc4a8;
+  --color-olli-core: #ff5c6c;
+  --color-olli-surface: rgba(48, 22, 28, 0.88);
+  --color-olli-border: rgba(255, 220, 210, 0.18);
+  --terminal-fg: rgba(255, 245, 240, 0.96);
+  --terminal-muted: rgba(255, 200, 185, 0.55);
+  --terminal-accent: #ffd27a;
+  --terminal-surface: rgba(42, 18, 24, 0.93);
+  --terminal-border: rgba(255, 200, 190, 0.2);
+  --terminal-user-bg: rgba(255, 255, 255, 0.07);
+  --terminal-assistant-bg: rgba(255, 210, 160, 0.12);
+  --thinking-bubble-bg: rgba(52, 26, 32, 0.9);
+  --thinking-bubble-fg: rgba(255, 236, 228, 0.95);
+}
+
+html[data-olli-theme="cloud"] {
+  --color-olli-body: #5b8def;
+  --color-olli-glow: #9ec5ff;
+  --color-olli-core: #3a6bd4;
+  --color-olli-surface: rgba(248, 252, 255, 0.92);
+  --color-olli-border: rgba(60, 90, 140, 0.15);
+  --terminal-fg: rgba(28, 42, 68, 0.95);
+  --terminal-muted: rgba(60, 80, 110, 0.55);
+  --terminal-accent: #2b6cff;
+  --terminal-surface: rgba(255, 255, 255, 0.94);
+  --terminal-border: rgba(50, 80, 130, 0.18);
+  --terminal-user-bg: rgba(230, 240, 255, 0.85);
+  --terminal-assistant-bg: rgba(200, 225, 255, 0.55);
+  --thinking-bubble-bg: rgba(255, 255, 255, 0.95);
+  --thinking-bubble-fg: rgba(30, 45, 72, 0.92);
+}
+
+html[data-olli-theme="moss"] {
+  --color-olli-body: #6bcf8e;
+  --color-olli-glow: #a8e6b5;
+  --color-olli-core: #3d9a5c;
+  --color-olli-surface: rgba(12, 28, 20, 0.9);
+  --color-olli-border: rgba(180, 255, 200, 0.14);
+  --terminal-fg: rgba(236, 255, 240, 0.95);
+  --terminal-muted: rgba(160, 210, 175, 0.55);
+  --terminal-accent: #c8ff9e;
+  --terminal-surface: rgba(10, 26, 18, 0.94);
+  --terminal-border: rgba(160, 240, 190, 0.15);
+  --terminal-user-bg: rgba(255, 255, 255, 0.05);
+  --terminal-assistant-bg: rgba(120, 220, 150, 0.1);
+  --thinking-bubble-bg: rgba(18, 36, 28, 0.92);
+  --thinking-bubble-fg: rgba(230, 255, 236, 0.93);
+}
+
+html {
+  margin: 0;
+  min-height: 100%;
+  height: auto;
+  overflow: visible;
+  color-scheme: normal;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  height: auto;
+  overflow: visible;
+  background: transparent !important;
+  background-color: transparent !important;
+  font-family: var(--font-sans);
+}
+
+#root {
+  margin: 0;
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  background: transparent !important;
+  background-color: transparent !important;
+  font-family: var(--font-sans);
+}
+
+/* Tauri: no document scrollbar; chat scroll lives inside ChatDock. */
+html[data-olli-win="orb"],
+html[data-olli-win="orb"] body,
+html[data-olli-win="orb"] #root {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+html[data-olli-win="panel"],
+html[data-olli-win="panel"] body,
+html[data-olli-win="panel"] #root {
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+html[data-olli-win="settings"],
+html[data-olli-win="settings"] body,
+html[data-olli-win="settings"] #root {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
